@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Testimonials | Best Book Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #fcfbf7; color: #222; overflow-x: hidden; }
+        :root { --dark-bg: #0b1320; --gold: #c5a880; --text-muted: #a0aab5; --light-grey: #f7f5f0; }
+
+        /* NAVBAR */
+        .navbar { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+        .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-box { background-color: var(--dark-bg); color: #fff; font-size: 24px; font-weight: bold; padding: 5px 12px; border-radius: 4px; }
+        .logo-text { display: flex; flex-direction: column; }
+        .main-title { font-weight: 800; font-size: 16px; color: var(--dark-bg); letter-spacing: 1px; }
+        .sub-title { font-size: 11px; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-item { text-decoration: none; color: #444; font-size: 13px; font-weight: 600; padding: 10px 0; }
+        .nav-item:hover { color: var(--gold); }
+
+        /* DROPDOWN */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: #ffffff; min-width: 240px; box-shadow: 0px 8px 24px rgba(0,0,0,0.12); z-index: 1000; top: 100%; border-top: 3px solid var(--gold); }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a { color: #333; padding: 12px 20px; text-decoration: none; display: block; font-size: 12px; font-weight: 600; }
+        .dropdown-content a:hover { background-color: var(--light-grey); color: var(--gold); }
+        .btn-quote { background-color: var(--dark-bg); color: #fff; text-decoration: none; padding: 10px 20px; font-size: 13px; font-weight: bold; border-radius: 4px; }
+
+        /* PAGE HEADER */
+        .page-header { background-color: var(--dark-bg); color: #fff; text-align: center; padding: 60px 20px; }
+        .page-header h1 { font-size: 36px; margin-bottom: 10px; }
+        .page-header p { color: var(--text-muted); font-size: 16px; }
+
+        /* TESTIMONIALS GRID */
+        .testimonials-section { width: 90%; max-width: 1200px; margin: 80px auto; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .testimonial-card { background: #fff; padding: 40px 30px; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #eee; position: relative; }
+        .quote-icon { position: absolute; top: 30px; right: 30px; color: rgba(197, 168, 128, 0.2); font-size: 40px; }
+        .stars { color: var(--gold); font-size: 14px; margin-bottom: 15px; }
+        .testimonial-text { color: #555; font-size: 15px; line-height: 1.7; margin-bottom: 25px; font-style: italic; }
+        .author-info { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 50px; height: 50px; background: var(--light-grey); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark-bg); font-weight: bold; }
+        .author-details h4 { font-size: 16px; color: var(--dark-bg); }
+        .author-details p { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+
+        /* FIXED FOOTER - NO DISPLACEMENT */
+        .footer { background-color: #060b13; color: #fff; padding: 60px 0 20px; margin-top: 80px; clear: both; width: 100%; position: relative; }
+        .footer-container { width: 90%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 40px; }
+        .white-logo .main-title { color: #fff; }
+        .footer-about p { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin: 20px 0; }
+        .social-icons { display: flex; gap: 12px; }
+        .social-icons a { color: var(--text-muted); background: rgba(255,255,255,0.05); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; }
+        .footer-links h3 { font-size: 16px; color: #fff; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 10px; }
+        .footer-links ul li a { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+        .footer-bottom { width: 90%; max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.4); font-size: 12px; }
+
+        @media (max-width: 768px) { .nav-menu { display: none; } .testimonials-grid { grid-template-columns: 1fr; } .footer-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">HOME</a>
+                <a href="about.html" class="nav-item">ABOUT US</a>
+                <div class="dropdown">
+                    <a href="#" class="nav-item">SERVICES <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="ghostwriting.html">GHOSTWRITING</a>
+                        <a href="publishing.html">BOOK PUBLISHING</a>
+                        <a href="cover-design.html">BOOK COVER DESIGN</a>
+                        <a href="editing.html">EDITING & PROOFREADING</a>
+                        <a href="book-marketing.html">BOOK MARKETING</a>
+                        <a href="author-website.html">AUTHOR WEBSITE</a>
+                        <a href="audiobook-production.html">AUDIOBOOK PRODUCTION</a>
+                        <a href="book-formatting.html">BOOK FORMATTING</a>
+                    </div>
+                </div>
+                <a href="pricing.html" class="nav-item">PRICING</a>
+                <a href="testimonials.html" class="nav-item">TESTIMONIALS</a>
+            </nav>
+            <a href="contact.html" class="btn-quote">GET A QUOTE</a>
+        </div>
+    </header>
+
+    <!-- HEADER -->
+    <section class="page-header">
+        <h1>Client Testimonials</h1>
+        <p>What global authors say about our premium publishing framework execution steps.</p>
+    </section>
+
+    <!-- TESTIMONIALS CONTENT -->
+    <main class="testimonials-section">
+        <div class="testimonials-grid">
+            <!-- Card 1 -->
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="testimonial-text">"Mera manuscript publish karne me inki team ne bohot help ki. Formatting aur cover design bilkul top-notch tha. Highly recommended!"</p>
+                <div class="author-info">
+                    <div class="author-avatar">AM</div>
+                    <div class="author-details">
+                        <h4>Ayesha Malik</h4>
+                        <p>Bestselling Fiction Author</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="testimonial-text">"The formatting accuracy track was perfect for Amazon Kindle. I didn't face a single error during ingestion loops."</p>
+                <div class="author-info">
+                    <div class="author-avatar">RK</div>
+                    <div class="author-details">
+                        <h4>Robert Khan</h4>
+                        <p>Business Strategist & Author</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="testimonial-card">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="testimonial-text">"Audiobook production quality was flawless. The ACX system parameters accepted the audio tracks on the very first try."</p>
+                <div class="author-info">
+                    <div class="author-avatar">SD</div>
+                    <div class="author-details">
+                        <h4>Sarah Dave</h4>
+                        <p>Memoir Writer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FIXED FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo white-logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+                <p>Your premium gateway to professional independent publishing frameworks worldwide.</p>
+                <div class="social-icons"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Best Book Agency. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

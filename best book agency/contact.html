@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Best Book Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #fcfbf7; color: #222; overflow-x: hidden; }
+        :root { --dark-bg: #0b1320; --gold: #c5a880; --text-muted: #a0aab5; --light-grey: #f7f5f0; }
+
+        /* NAVBAR SETUP */
+        .navbar { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+        .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-box { background-color: var(--dark-bg); color: #fff; font-size: 24px; font-weight: bold; padding: 5px 12px; border-radius: 4px; }
+        .logo-text { display: flex; flex-direction: column; }
+        .main-title { font-weight: 800; font-size: 16px; color: var(--dark-bg); }
+        .sub-title { font-size: 11px; color: var(--gold); }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-item { text-decoration: none; color: #444; font-size: 13px; font-weight: 600; padding: 10px 0; }
+        .nav-item:hover { color: var(--gold); }
+        .btn-quote { background-color: var(--dark-bg); color: #fff; text-decoration: none; padding: 10px 20px; font-size: 13px; font-weight: bold; border-radius: 4px; }
+
+        /* FORM FIELD LAYOUT */
+        .contact-section { width: 90%; max-width: 1200px; margin: 80px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h2, .contact-form h2 { font-size: 32px; color: var(--dark-bg); margin-bottom: 20px; }
+        .contact-info p { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--dark-bg); }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .btn-submit { background-color: var(--dark-bg); color: #fff; border: none; padding: 14px 28px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        /* FIXED FOOTER - NO DISPLACEMENT */
+        .footer { background-color: #060b13; color: #fff; padding: 60px 0 20px; margin-top: 80px; clear: both; width: 100%; position: relative; }
+        .footer-container { width: 90%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 40px; }
+        .white-logo .main-title { color: #fff; }
+        .footer-about p { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin: 20px 0; }
+        .social-icons { display: flex; gap: 12px; }
+        .social-icons a { color: var(--text-muted); background: rgba(255,255,255,0.05); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; }
+        .footer-links h3 { font-size: 16px; color: #fff; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 10px; }
+        .footer-links ul li a { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+        .footer-bottom { width: 90%; max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.4); font-size: 12px; }
+
+        @media (max-width: 768px) { .nav-menu { display: none; } .contact-section { grid-template-columns: 1fr; } .footer-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">HOME</a>
+                <a href="about.html" class="nav-item">ABOUT US</a>
+                <a href="pricing.html" class="nav-item">PRICING</a>
+                <a href="contact.html" class="nav-item">CONTACT</a>
+            </nav>
+            <a href="contact.html" class="btn-quote">GET A QUOTE</a>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="contact-section">
+        <div class="contact-info">
+            <h2>Let's discuss your roadmap</h2>
+            <p>Aap apna message send karein, hamari advisory execution team aglay 24 ghantay ke andar aap se raabta karegi.</p>
+        </div>
+        <div class="contact-form">
+            <h2>Send Message</h2>
+            <form action="#">
+                <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe"></div>
+                <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+                <div class="form-group"><label>Your Message</label><textarea rows="5" placeholder="Enter details here..."></textarea></div>
+                <button type="submit" class="btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- FIXED FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo white-logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+                <p>Your premium gateway to professional independent publishing frameworks worldwide.</p>
+                <div class="social-icons"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Best Book Agency. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

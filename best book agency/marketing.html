@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Marketing Services | Best Book Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #fcfbf7; color: #222; overflow-x: hidden; }
+        :root { --dark-bg: #0b1320; --gold: #c5a880; --text-muted: #a0aab5; --light-grey: #f7f5f0; }
+
+        /* NAVBAR */
+        .navbar { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+        .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-box { background-color: var(--dark-bg); color: #fff; font-size: 24px; font-weight: bold; padding: 5px 12px; border-radius: 4px; }
+        .logo-text { display: flex; flex-direction: column; }
+        .main-title { font-weight: 800; font-size: 16px; color: var(--dark-bg); letter-spacing: 1px; }
+        .sub-title { font-size: 11px; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-item { text-decoration: none; color: #444; font-size: 13px; font-weight: 600; padding: 10px 0; }
+        .nav-item:hover { color: var(--gold); }
+
+        /* DROPDOWN */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: #ffffff; min-width: 240px; box-shadow: 0px 8px 24px rgba(0,0,0,0.12); z-index: 1000; top: 100%; border-top: 3px solid var(--gold); }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a { color: #333; padding: 12px 20px; text-decoration: none; display: block; font-size: 12px; font-weight: 600; }
+        .dropdown-content a:hover { background-color: var(--light-grey); color: var(--gold); }
+        .btn-quote { background-color: var(--dark-bg); color: #fff; text-decoration: none; padding: 10px 20px; font-size: 13px; font-weight: bold; border-radius: 4px; }
+
+        /* HEADER & STATS */
+        .page-header { background-color: var(--dark-bg); color: #fff; text-align: center; padding: 60px 20px; }
+        .stats-bar { background-color: #080e18; border-top: 1px solid rgba(255,255,255,0.1); padding: 30px 0; }
+        .stats-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-around; text-align: center; }
+        .stat-item { color: #fff; }
+        .stat-item i { color: var(--gold); font-size: 24px; margin-bottom: 10px; }
+        .stat-item h3 { font-size: 32px; font-weight: 700; }
+        .stat-item p { color: var(--text-muted); font-size: 11px; }
+
+        /* CONTENT */
+        .content-section { width: 90%; max-width: 1200px; margin: 80px auto; }
+        .service-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .service-text h2 { font-size: 32px; color: var(--dark-bg); margin-bottom: 20px; }
+        .service-text p { color: #555; font-size: 16px; line-height: 1.7; }
+
+        /* PROCESS */
+        .timeline-section { background-color: var(--light-grey); padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 32px; color: var(--dark-bg); margin-bottom: 50px; }
+        .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 30px; top: 0; width: 4px; height: 100%; background: var(--dark-bg); }
+        .timeline-item { position: relative; margin-bottom: 40px; padding-left: 70px; }
+        .timeline-dot { position: absolute; left: 22px; top: 5px; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; border: 4px solid var(--dark-bg); }
+        .timeline-content { background: #fff; padding: 25px; border-radius: 6px; }
+
+        /* FOOTER */
+        .footer { background-color: #060b13; color: #fff; padding: 60px 0 20px; margin-top: 80px; }
+        .footer-container { width: 90%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 40px; }
+        .white-logo .main-title { color: #fff; }
+        .footer-about p { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin: 20px 0; }
+        .social-icons { display: flex; gap: 12px; }
+        .social-icons a { color: var(--text-muted); background: rgba(255,255,255,0.05); width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .footer-links h3 { font-size: 16px; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 10px; }
+        .footer-links ul li a { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+        .footer-bottom { width: 90%; max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; color: rgba(255,255,255,0.4); font-size: 12px; }
+
+        @media (max-width: 768px) { .nav-menu { display: none; } .service-layout { grid-template-columns: 1fr; } .stats-container { flex-direction: column; gap: 25px; } }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">HOME</a>
+                <a href="about.html" class="nav-item">ABOUT US</a>
+                <div class="dropdown">
+                    <a href="#" class="nav-item">SERVICES <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="ghostwriting.html">GHOSTWRITING</a>
+                        <a href="publishing.html">BOOK PUBLISHING</a>
+                        <a href="cover-design.html">BOOK COVER DESIGN</a>
+                        <a href="editing.html">EDITING & PROOFREADING</a>
+                        <a href="book-marketing.html">BOOK MARKETING</a>
+                        <a href="author-website.html">AUTHOR WEBSITE</a>
+                        <a href="audiobook-production.html">AUDIOBOOK PRODUCTION</a>
+                        <a href="book-formatting.html">BOOK FORMATTING</a>
+                    </div>
+                </div>
+                <a href="pricing.html" class="nav-item">PRICING</a>
+                <a href="testimonials.html" class="nav-item">TESTIMONIALS</a>
+            </nav>
+            <a href="contact.html" class="btn-quote">GET A QUOTE</a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Strategic Book Marketing Services</h1>
+        <p>Turn your published title into a globally recognized bestseller.</p>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item"><i class="fa-solid fa-bullhorn"></i><h3>10M+</h3><p>TOTAL IMPRESSIONS</p></div>
+            <div class="stat-item"><i class="fa-solid fa-award"></i><h3>85+</h3><p>BESTSELLERS LAUNCHED</p></div>
+            <div class="stat-item"><i class="fa-solid fa-chart-line"></i><h3>300%</h3><p>AVERAGE ROI GROWTH</p></div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="service-layout">
+            <div class="service-text">
+                <h2>Targeted Exposure Strategies</h2>
+                <p>Book likhna pehla qadam hai, lekin use sahi readers tak pohnchana sab se ahem hai. Hum Amazon Ads, Social Media Campaigns, aur Influencer PR loops ke zariye aapki book ko top charts par lekar aate hain.</p>
+            </div>
+            <div style="text-align: center;"><i class="fa-solid fa-rocket" style="font-size: 150px; color: var(--gold);"></i></div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <h2 class="section-title">Our Campaign Roadmap</h2>
+        <div class="timeline">
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Step 1: Audience Mapping</h3><p>We analyze reader behaviors and competitor keyword spaces cleanly.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Step 2: Campaign Deployment</h3><p>Targeted visual banners and ad hooks are pushed live on key advertising networks.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Step 3: Scaled Optimization</h3><p>We scale budget allocation parameters weekly based on accurate conversion data.</p></div></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo white-logo"><span class="logo-box">B</span><div class="logo-text"><span class="main-title">BEST BOOK</span><span class="sub-title">AGENCY</span></div></div>
+                <p>Your premium gateway to professional independent publishing frameworks worldwide.</p>
+                <div class="social-icons"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pricing.html">Pricing Plans</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Best Book Agency. All rights reserved.</p></div>
+    </footer>
+</body>
+</html>
